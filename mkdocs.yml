@@ -129,6 +129,7 @@ nav:
         - 2D 目标检测: course/视觉/2D目标检测/index.md
     # - CUDA 编程: course/CUDA编程/index.md
     - 模型部署: course/模型部署/index.md
+    - ONNX: course/ONNX/index.md
     - 常用工具:
         - 工具列表: course/常用工具/index.md
         - Python 包与环境管理工具: course/常用工具/Python包与环境管理工具/index.md
