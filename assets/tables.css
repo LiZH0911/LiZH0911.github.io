@@ -1,0 +1,75 @@
+/* ==========================================================================
+   表格美化
+   - 只作用于正文 .md-typeset，不影响导航等其它组件
+   - 浅色 / 深色分别由 :root 与 [data-md-color-scheme="slate"] 控制
+   - 用 table:not([class]) 匹配 Material 默认选择器，保证优先级覆盖
+   ========================================================================== */
+
+:root {
+  --md-table-border:  rgba(0, 0, 0, 0.09);
+  --md-table-header-bg: #eef1f6;
+  --md-table-header-fg: #1f2328;
+  --md-table-zebra:   rgba(0, 0, 0, 0.025);
+  --md-table-hover:   rgba(63, 81, 181, 0.06);   /* indigo */
+  --md-table-accent:  #3f51b5;                   /* indigo 500 */
+  --md-table-radius:  8px;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-table-border:  rgba(255, 255, 255, 0.09);
+  --md-table-header-bg: #1f242b;
+  --md-table-header-fg: #e6edf3;
+  --md-table-zebra:   rgba(255, 255, 255, 0.02);
+  --md-table-hover:   rgba(121, 134, 203, 0.10); /* indigo 300 */
+  --md-table-accent:  #7986cb;                   /* indigo 300 */
+}
+
+/* 基础框 + 圆角（用 separate 才能做圆角）+ 水平居中 */
+.md-typeset table:not([class]) {
+  display: table !important;      /* 覆盖 Material 的 inline-block，否则 margin auto 无效 */
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--md-table-border);
+  border-radius: var(--md-table-radius);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-left: auto !important;   /* 水平居中 */
+  margin-right: auto !important;  /* 水平居中 */
+}
+
+/* Material 的 JS 会在加载后把表格包进 .md-typeset__table（用于横向滚动）。
+   该容器默认是 inline-block（靠左）；改成块级全宽后，内部表格的 margin:auto 才能真正居中 */
+.md-typeset__table {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto;
+}
+
+/* 单元格：内边距 + 内部网格线（只画下边和右边，避免与表格外框重叠） */
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.7em 1em;
+  border-bottom: 1px solid var(--md-table-border);
+  border-right: 1px solid var(--md-table-border);
+}
+
+.md-typeset table:not([class]) tr > :last-child { border-right: none; }
+.md-typeset table:not([class]) tr:last-child > * { border-bottom: none; }
+
+/* 表头 */
+.md-typeset table:not([class]) th {
+  background-color: var(--md-table-header-bg);
+  color: var(--md-table-header-fg);
+  font-weight: 600;
+  border-bottom: 2px solid var(--md-table-accent);
+}
+
+/* 让斑马纹 / hover 背景不溢出圆角 */
+.md-typeset table:not([class]) thead th:first-child { border-top-left-radius: var(--md-table-radius); }
+.md-typeset table:not([class]) thead th:last-child  { border-top-right-radius: var(--md-table-radius); }
+.md-typeset table:not([class]) tbody tr:last-child td:first-child { border-bottom-left-radius: var(--md-table-radius); }
+.md-typeset table:not([class]) tbody tr:last-child td:last-child  { border-bottom-right-radius: var(--md-table-radius); }
+
+/* 斑马纹 + 悬停高亮 */
+.md-typeset table:not([class]) tbody tr:nth-child(2n) { background-color: var(--md-table-zebra); }
+.md-typeset table:not([class]) tbody tr:hover { background-color: var(--md-table-hover); }
