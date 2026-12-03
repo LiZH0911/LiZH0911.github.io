@@ -1,0 +1,42 @@
+/* ==========================================================================
+   代码块美化
+   - 只作用于正文 .md-typeset，不影响导航 / 目录等其它组件
+   - 浅色 / 深色分别由 :root 与 [data-md-color-scheme="slate"] 控制
+   ========================================================================== */
+
+:root {
+  --md-code-font: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular,
+    "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --md-code-bg-color: #f6f8fa;                 /* 浅色：接近 GitHub Light */
+  --md-code-fg-color: #1f2328;
+  --md-code-block-radius: 10px;
+  --md-code-block-border: 1px solid rgba(0, 0, 0, 0.07);
+  --md-code-block-padding: 1rem 1.25rem;
+  --md-code-inline-color: #d63384;             /* 行内代码颜色（浅色） */
+}
+
+[data-md-color-scheme="slate"] {
+  --md-code-bg-color: #161b22;                 /* 深色：接近 GitHub Dark */
+  --md-code-fg-color: #e6edf3;
+  --md-code-block-border: 1px solid rgba(255, 255, 255, 0.06);
+  --md-code-inline-color: #ff7eb6;             /* 行内代码颜色（深色） */
+}
+
+/* 外层圆角，防止横向滚动条把直角露出来 */
+.md-typeset pre {
+  border-radius: var(--md-code-block-radius);
+}
+
+/* 代码块主体 */
+.md-typeset pre > code {
+  font-family: var(--md-code-font);
+  border: var(--md-code-block-border);
+  border-radius: var(--md-code-block-radius);
+  padding: var(--md-code-block-padding);
+  line-height: 1.6;
+}
+
+/* 行内代码 `` `code` ``：只改字体颜色，不碰代码块 */
+.md-typeset :not(pre) > code {
+  color: var(--md-code-inline-color);
+}

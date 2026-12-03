@@ -12,6 +12,7 @@ theme:
     # - navigation.expand
     - search.suggest
     - content.code.copy
+    - content.code.annotate
 
   palette:
     - scheme: default
@@ -36,6 +37,11 @@ markdown_extensions:
   - md_in_html
   - admonition
   - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
   - pymdownx.superfences
   - pymdownx.arithmatex:
       generic: true
@@ -56,6 +62,8 @@ extra_css:
   - assets/footer.css
   - assets/achievements.css
   - assets/headings.css
+  - assets/code.css
+  - assets/tables.css
 
 # 可选：让正文图片点击放大（先安装：pip install mkdocs-glightbox）
 # plugins:
@@ -78,27 +86,52 @@ nav:
     - Python 后端:
         - FastAPI: course/Python后端/FastAPI/index.md
         - Web 开发: course/Python后端/Web开发/index.md
-#    - LangChain: course/LangChain/index.md
     - C++: course/C++/index.md
     # - C#: course/C#/index.md
+    - 嵌入式系统: course/嵌入式系统/index.md
+#    - 驱动开发与外设编程: course/驱动开发与外设编程/index.md
+#    - RTOS: course/RTOS/index.md
+#    - 网络通信与物联网协议: course/网络通信与物联网协议/index.md
+#    - 调试与性能优化: course/调试与性能优化/index.md
+#    - 嵌入式平台 Qt 开发: course/嵌入式平台 Qt 开发/index.md
+    - 机器学习: course/机器学习/index.md
+    - 深度学习: course/深度学习/index.md
+    - 视觉:
+        - 数字图像处理: course/视觉/数字图像处理/index.md
+        - 机器视觉: course/视觉/机器视觉/index.md
+        # - 视频编解码基础: course/视觉/视频编解码基础/index.md
+        - 2D 目标检测: course/视觉/2D目标检测/index.md
+    - AI Infra:
+        - AI Infra 前置基础:
+            - 第1章：编程语言基础: course/AI Infra/AI Infra 前置基础/第1章：编程语言基础/index.md
+            - 第2章：数学基础: course/AI Infra/AI Infra 前置基础/第2章：数学基础/index.md
+            - 第3章：AI Infra 工程师学 Transformer: course/AI Infra/AI Infra 前置基础/第3章：AI Infra 工程师学 Transformer/index.md
+            - 第4章：PyTorch 框架: course/AI Infra/AI Infra 前置基础/第4章：PyTorch 框架/index.md
+            - 第5章：GPU 硬件概论: course/AI Infra/AI Infra 前置基础/第5章：GPU 硬件概论/index.md
+            - 第6章：集合通信基础: course/AI Infra/AI Infra 前置基础/第6章：集合通信基础/index.md
+        - CUDA 编程与算子优化: course/AI Infra/CUDA 编程与算子优化/index.md
+        - 分布式训练: course/AI Infra/分布式训练/index.md
+        - 推理优化: course/AI Infra/推理优化/index.md
+    - 模型部署: course/模型部署/index.md
+    - ONNX: course/ONNX/index.md
     - Java:
         - Java 基础-黑马: course/Java/Java基础-黑马/index.md
         - Java 基础-JavaGuide: course/Java/Java基础-JavaGuide/index.md
         - Java 集合: course/Java/Java集合/index.md
-#        - Java 并发: course/Java/Java并发/index.md
-#        - Java IO: course/Java/JavaIO/index.md
-#        - JVM: course/Java/JVM/index.md
-#        - 新特性: course/Java/新特性/index.md
+        #        - Java 并发: course/Java/Java并发/index.md
+        #        - Java IO: course/Java/JavaIO/index.md
+        #        - JVM: course/Java/JVM/index.md
+        #        - 新特性: course/Java/新特性/index.md
     - JavaWeb:
         - 概述: course/JavaWeb/index.md
         - HTML-CSS: course/JavaWeb/HTML-CSS/index.md
         - JavaScript: course/JavaWeb/JavaScript/index.md
         - Vue: course/JavaWeb/Vue/index.md
         - Maven: course/JavaWeb/Maven/index.md
-#        - Web基础: course/JavaWeb/Web基础/index.md
-#        - MySQL: course/JavaWeb/MySQL/index.md
-#        - JDBL: course/JavaWeb/JDBL/index.md
-#        - Mybatis: course/JavaWeb/Mybatis/index.md
+    #        - Web基础: course/JavaWeb/Web基础/index.md
+    #        - MySQL: course/JavaWeb/MySQL/index.md
+    #        - JDBL: course/JavaWeb/JDBL/index.md
+    #        - Mybatis: course/JavaWeb/Mybatis/index.md
     - 数据库: course/数据库/index.md
     - Agent 基础-Hello-Agents:
         - 概述: course/Agent/index.md
@@ -120,16 +153,6 @@ nav:
 #        - AI Agent: course/AI 应用开发/AI Agent/index.md
 #        - AI 系统设计: course/AI 应用开发/AI 系统设计/index.md
 #        - 面试题: course/AI 应用开发/面试题/index.md
-    - 机器学习: course/机器学习/index.md
-    - 深度学习: course/深度学习/index.md
-    - 视觉:
-        - 数字图像处理: course/视觉/数字图像处理/index.md
-        - 机器视觉: course/视觉/机器视觉/index.md
-        # - 视频编解码基础: course/视觉/视频编解码基础/index.md
-        - 2D 目标检测: course/视觉/2D目标检测/index.md
-    # - CUDA 编程: course/CUDA编程/index.md
-    - 模型部署: course/模型部署/index.md
-    - ONNX: course/ONNX/index.md
     - 常用工具:
         - 工具列表: course/常用工具/index.md
         - Python 包与环境管理工具: course/常用工具/Python包与环境管理工具/index.md
